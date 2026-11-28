@@ -16,7 +16,7 @@ export default function AuthLayout({ kicker, title, text, children }) {
               <span style={{ height: '100%' }} />
             </div>
           </div>
-          <small>© Precifica — protótipo de interface</small>
+          <small>© Precifica</small>
         </aside>
         <div className="auth-form">
           <div className="auth-form-inner">{children}</div>
