@@ -3,12 +3,10 @@ import { Link } from 'react-router-dom'
 import { SearchIcon } from '../components/Icons'
 import { monthSavings, monitoredCount, products } from '../data/mock'
 import { useAuth } from '../context/AuthContext'
-import { usePersona } from '../hooks/usePersona'
 import { cheapest, firstName, money } from '../utils/format'
 
 export default function ConsumerHome() {
-  const { alerts } = useAuth()
-  const { persona } = usePersona('consumidor')
+  const { user, alerts } = useAuth()
   const [query, setQuery] = useState('')
   const activeAlerts = alerts.filter((alert) => alert.active).length
 
@@ -21,7 +19,7 @@ export default function ConsumerHome() {
   return (
     <section>
       <header className="page-head">
-        <h1>Olá, {firstName(persona.name)}</h1>
+        <h1>Olá, {firstName(user.name)}</h1>
         <p>Aqui estão os produtos que você acompanha e as melhores oportunidades do momento.</p>
       </header>
 
