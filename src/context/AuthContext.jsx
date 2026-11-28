@@ -24,6 +24,14 @@ const seedUsers = [
     role: 'mercado',
     marketName: 'Mercado Bom Preço',
   },
+  {
+    id: 'u-admin',
+    name: 'Admin Precifica',
+    email: 'admin@precifica.com',
+    password: '123456',
+    role: 'admin',
+    marketName: '',
+  },
 ]
 
 function read(key, fallback) {
@@ -41,8 +49,16 @@ function withoutPassword(account) {
   return session
 }
 
+function withSeedUsers(stored) {
+  if (!stored) return seedUsers
+  const missing = seedUsers.filter(
+    (seed) => !stored.some((account) => account.email.toLowerCase() === seed.email.toLowerCase()),
+  )
+  return missing.length ? [...stored, ...missing] : stored
+}
+
 export function AuthProvider({ children }) {
-  const [users, setUsers] = useState(() => read(USERS_KEY, seedUsers))
+  const [users, setUsers] = useState(() => withSeedUsers(read(USERS_KEY, null)))
   const [user, setUser] = useState(() => read(SESSION_KEY, null))
   const [alerts, setAlerts] = useState(() => read(ALERTS_KEY, seedAlerts))
 
