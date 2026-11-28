@@ -255,3 +255,138 @@ export const jobStatusLabel = {
   success: 'Concluído',
   failed: 'Falhou',
 }
+
+export const seedSites = [
+  {
+    id: 's1',
+    url: 'https://bompreco.com.br',
+    domain: 'bompreco.com.br',
+    active: true,
+    lastStatus: 'ok',
+    lastChecked: 'hoje, 08:14',
+  },
+  {
+    id: 's2',
+    url: 'https://mercadinhodavila.com.br',
+    domain: 'mercadinhodavila.com.br',
+    active: true,
+    lastStatus: 'duvida',
+    lastChecked: 'hoje, 08:20',
+  },
+  {
+    id: 's3',
+    url: 'https://hipernovaera.com.br',
+    domain: 'hipernovaera.com.br',
+    active: true,
+    lastStatus: 'erro',
+    lastChecked: 'ontem, 21:02',
+  },
+  {
+    id: 's4',
+    url: 'https://mercadosilva.com.br',
+    domain: 'mercadosilva.com.br',
+    active: false,
+    lastStatus: 'ok',
+    lastChecked: 'há 3 dias',
+  },
+  {
+    id: 's5',
+    url: 'https://central.com.br',
+    domain: 'central.com.br',
+    active: true,
+    lastStatus: 'duvida',
+    lastChecked: 'hoje, 09:05',
+  },
+]
+
+export const siteStatusLabel = {
+  ok: 'Coletando',
+  duvida: 'Com dúvida',
+  erro: 'Com erro',
+  novo: 'Aguardando coleta',
+}
+
+export const seedDoubts = [
+  {
+    id: 'd1',
+    site: 'mercadinhodavila.com.br',
+    url: 'https://mercadinhodavila.com.br/arroz-branco-5kg',
+    question: 'A página mostra dois preços. Qual valor o crawler deve guardar?',
+    options: [
+      { id: 'promo', label: 'R$ 24,90 — preço promocional' },
+      { id: 'regular', label: 'R$ 29,90 — preço cheio' },
+    ],
+    status: 'open',
+    choice: null,
+  },
+  {
+    id: 'd2',
+    site: 'bompreco.com.br',
+    url: 'https://bompreco.com.br/ofertas',
+    question: 'Esse endereço parece uma vitrine, não um produto. O crawler deve entrar?',
+    options: [
+      { id: 'follow', label: 'Sim, seguir e coletar os produtos da vitrine' },
+      { id: 'skip', label: 'Não, ignorar este endereço' },
+    ],
+    status: 'open',
+    choice: null,
+  },
+  {
+    id: 'd3',
+    site: 'central.com.br',
+    url: 'https://central.com.br/p/8821',
+    question: 'O título da página não bate com o nome do card. Qual nome usar?',
+    options: [
+      { id: 'title', label: 'Café torrado e moído 500g — título da página' },
+      { id: 'card', label: 'Café tradicional 500g — nome do card' },
+    ],
+    status: 'open',
+    choice: null,
+  },
+]
+
+export const seedErrors = [
+  {
+    id: 'e1',
+    site: 'hipernovaera.com.br',
+    url: 'https://hipernovaera.com.br/mercearia',
+    type: 'timeout',
+    message: 'Tempo esgotado ao baixar a página',
+    when: 'ontem, 21:02',
+    retry: false,
+  },
+  {
+    id: 'e2',
+    site: 'hipernovaera.com.br',
+    url: 'https://hipernovaera.com.br/busca',
+    type: 'bloqueio',
+    message: 'O robots.txt não permite esta pasta',
+    when: 'ontem, 21:03',
+    retry: false,
+  },
+  {
+    id: 'e3',
+    site: 'lojaexemplo.com.br',
+    url: 'https://lojaexemplo.com.br/produto/44',
+    type: 'http',
+    message: 'A loja respondeu 404 — página não encontrada',
+    when: 'hoje, 07:41',
+    retry: false,
+  },
+  {
+    id: 'e4',
+    site: 'atacadosilva.com.br',
+    url: 'https://atacadosilva.com.br/oleo',
+    type: 'rede',
+    message: 'Falha de conexão antes de receber o HTML',
+    when: 'hoje, 09:12',
+    retry: false,
+  },
+]
+
+export const errorTypeLabel = {
+  timeout: 'Tempo esgotado',
+  bloqueio: 'Bloqueio',
+  http: 'Página inválida',
+  rede: 'Falha de rede',
+}
