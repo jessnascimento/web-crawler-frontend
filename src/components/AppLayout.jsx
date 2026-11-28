@@ -1,8 +1,9 @@
 import { NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
+import { roleLabel } from '../utils/roles'
 
-export default function AppLayout({ persona, preview, items, children }) {
-  const { logout } = useAuth()
+export default function AppLayout({ items, children }) {
+  const { user, logout } = useAuth()
   const navigate = useNavigate()
   const { pathname } = useLocation()
 
@@ -11,8 +12,8 @@ export default function AppLayout({ persona, preview, items, children }) {
     navigate('/')
   }
 
-  const accountName = persona.marketName || persona.name
-  const accountKind = persona.role === 'mercado' ? 'Mercado · CNPJ' : 'Consumidor · CPF'
+  const accountName = user.marketName || user.name
+  const accountKind = roleLabel(user.role)
 
   return (
     <div className="app-frame">
@@ -22,7 +23,6 @@ export default function AppLayout({ persona, preview, items, children }) {
           <p className="side-user">
             <strong>{accountName}</strong>
             <span>{accountKind}</span>
-            {preview && <span>Visualizando protótipo</span>}
           </p>
         </div>
         <nav aria-label="Menu do painel">
