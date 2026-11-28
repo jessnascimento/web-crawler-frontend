@@ -2,19 +2,25 @@ import { Navigate, Outlet, Route, Routes } from 'react-router-dom'
 import AppLayout from './components/AppLayout'
 import TopNav from './components/TopNav'
 import {
+  AlertIcon,
   BellIcon,
   BoxIcon,
   ChartIcon,
   ClockIcon,
+  GlobeIcon,
   GridIcon,
+  HelpIcon,
   HomeIcon,
   ScaleIcon,
   TruckIcon,
 } from './components/Icons'
-import { usePersona } from './hooks/usePersona'
+import { useAuth } from './context/AuthContext'
+import { homeFor } from './utils/roles'
 import AlertsPage from './pages/AlertsPage'
 import ComparePage from './pages/ComparePage'
 import ConsumerHome from './pages/ConsumerHome'
+import DoubtsPage from './pages/DoubtsPage'
+import ErrorsPage from './pages/ErrorsPage'
 import HistoryPage from './pages/HistoryPage'
 import LoginPage from './pages/LoginPage'
 import MarketHome from './pages/MarketHome'
@@ -22,14 +28,30 @@ import ProductPage from './pages/ProductPage'
 import ProductsPage from './pages/ProductsPage'
 import RegisterPage from './pages/RegisterPage'
 import ReportsPage from './pages/ReportsPage'
+import SitesPage from './pages/SitesPage'
 import SuppliersPage from './pages/SuppliersPage'
 
+function GuestOnly() {
+  const { user } = useAuth()
+  if (user) return <Navigate to={homeFor(user.role)} replace />
+  return <Outlet />
+}
+
+function RequireRole({ role }) {
+  const { user } = useAuth()
+  if (!user) return <Navigate to="/" replace />
+  if (user.role !== role) return <Navigate to={homeFor(user.role)} replace />
+  return <Outlet />
+}
+
+function HomeRedirect() {
+  const { user } = useAuth()
+  return <Navigate to={user ? homeFor(user.role) : '/'} replace />
+}
+
 function ConsumerShell() {
-  const { persona, preview } = usePersona('consumidor')
   return (
     <AppLayout
-      persona={persona}
-      preview={preview}
       items={[
         { to: '/consumidor', label: 'Início', icon: <HomeIcon />, match: (path) => path === '/consumidor' },
         {
@@ -48,11 +70,8 @@ function ConsumerShell() {
 }
 
 function MarketShell() {
-  const { persona, preview } = usePersona('mercado')
   return (
     <AppLayout
-      persona={persona}
-      preview={preview}
       items={[
         { to: '/mercado', label: 'Painel', icon: <GridIcon />, match: (path) => path === '/mercado' },
         { to: '/mercado/fornecedores', label: 'Fornecedores', icon: <TruckIcon /> },
@@ -65,27 +84,54 @@ function MarketShell() {
   )
 }
 
+function AdminShell() {
+  return (
+    <AppLayout
+      items={[
+        { to: '/admin', label: 'Sites', icon: <GlobeIcon />, match: (path) => path === '/admin' },
+        { to: '/admin/duvidas', label: 'Dúvidas', icon: <HelpIcon /> },
+        { to: '/admin/erros', label: 'Erros', icon: <AlertIcon /> },
+      ]}
+    >
+      <Outlet />
+    </AppLayout>
+  )
+}
+
 export default function App() {
   return (
     <>
       <TopNav />
       <Routes>
-        <Route path="/" element={<LoginPage />} />
-        <Route path="/cadastro" element={<RegisterPage />} />
-        <Route path="/consumidor" element={<ConsumerShell />}>
-          <Route index element={<ConsumerHome />} />
-          <Route path="comparar" element={<ComparePage />} />
-          <Route path="produto/:id" element={<ProductPage />} />
-          <Route path="alertas" element={<AlertsPage />} />
-          <Route path="historico" element={<HistoryPage />} />
+        <Route element={<GuestOnly />}>
+          <Route path="/" element={<LoginPage />} />
+          <Route path="/cadastro" element={<RegisterPage />} />
         </Route>
-        <Route path="/mercado" element={<MarketShell />}>
-          <Route index element={<MarketHome />} />
-          <Route path="fornecedores" element={<SuppliersPage />} />
-          <Route path="produtos" element={<ProductsPage />} />
-          <Route path="relatorios" element={<ReportsPage />} />
+        <Route element={<RequireRole role="consumidor" />}>
+          <Route path="/consumidor" element={<ConsumerShell />}>
+            <Route index element={<ConsumerHome />} />
+            <Route path="comparar" element={<ComparePage />} />
+            <Route path="produto/:id" element={<ProductPage />} />
+            <Route path="alertas" element={<AlertsPage />} />
+            <Route path="historico" element={<HistoryPage />} />
+          </Route>
         </Route>
-        <Route path="*" element={<Navigate to="/" replace />} />
+        <Route element={<RequireRole role="mercado" />}>
+          <Route path="/mercado" element={<MarketShell />}>
+            <Route index element={<MarketHome />} />
+            <Route path="fornecedores" element={<SuppliersPage />} />
+            <Route path="produtos" element={<ProductsPage />} />
+            <Route path="relatorios" element={<ReportsPage />} />
+          </Route>
+        </Route>
+        <Route element={<RequireRole role="admin" />}>
+          <Route path="/admin" element={<AdminShell />}>
+            <Route index element={<SitesPage />} />
+            <Route path="duvidas" element={<DoubtsPage />} />
+            <Route path="erros" element={<ErrorsPage />} />
+          </Route>
+        </Route>
+        <Route path="*" element={<HomeRedirect />} />
       </Routes>
     </>
   )
