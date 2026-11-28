@@ -35,7 +35,7 @@ npm run preview
 | Comparativo de produto | `/consumidor/produto/arroz` |
 | 5. Pós-acesso CNPJ | `/mercado` |
 
-A barra **Protótipo — telas** troca essas visões, como no documento. Dentro de cada painel, o menu lateral abre alertas, histórico, fornecedores, produtos e relatórios de coleta.
+Login e cadastro só mostram essas duas entradas. Depois do acesso, o menu lateral é o do perfil: consumidor (CPF), mercado (CNPJ) ou administrador do crawler.
 
 ## Contas de demonstração
 
@@ -43,5 +43,6 @@ A barra **Protótipo — telas** troca essas visões, como no documento. Dentro 
 | --- | --- | --- |
 | Consumidor (CPF) | `marina@email.com` | `123456` |
 | Mercado (CNPJ) | `contato@bompreco.com` | `123456` |
+| Administrador | `admin@precifica.com` | `123456` |
 
 Também dá para criar uma conta nova. Os dados ficam só neste navegador.
