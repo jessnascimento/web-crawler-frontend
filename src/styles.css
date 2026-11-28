@@ -191,6 +191,8 @@ a { color: inherit; text-decoration: none; }
   box-shadow: 0 0 0 3px #ffe3f0;
 }
 
+.type-card.full { grid-column: 1 / -1; }
+
 .field {
   display: flex;
   flex-direction: column;
@@ -241,6 +243,11 @@ a { color: inherit; text-decoration: none; }
   border: 1px solid #e6e1ef;
 }
 
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
 .form-switch { text-align: center; margin: 16px 0 0; }
 
 .form-switch a { color: #ff2f86; font-weight: 800; }
@@ -253,7 +260,7 @@ a { color: inherit; text-decoration: none; }
 }
 
 .app-frame {
-  min-height: calc(100vh - 52px);
+  min-height: 100vh;
   display: grid;
   grid-template-columns: 260px 1fr;
   background: #f5f3f8;
@@ -662,6 +669,64 @@ td {
 
 .empty { color: #6e6580; padding: 8px 0 16px; }
 
+.inline-form {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.inline-form input {
+  flex: 1;
+  border: 1px solid #e6e1ef;
+  background: #fff;
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 16px;
+}
+
+.inline-form .btn { width: auto; white-space: nowrap; }
+
+.site-list { list-style: none; margin: 0; padding: 0; }
+
+.site-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 12px;
+  align-items: center;
+  padding: 14px 4px;
+  border-top: 1px solid #f0edf5;
+}
+
+.site-list small {
+  display: block;
+  color: #6e6580;
+  font-weight: 600;
+}
+
+.site-list .trend-up { color: #d35400; }
+
+.site-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.choice-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.doubt-card .kicker {
+  margin: 0;
+  color: #ff2f86;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.doubt-card h2 { margin: 6px 0 0; font-size: 18px; }
+
+.doubt-card .btn { width: auto; }
+
 @media (max-width: 980px) {
   .auth-card { grid-template-columns: 1fr; min-height: 0; }
   .auth-aside { min-height: 300px; padding: 32px 24px 20px; }
@@ -690,4 +755,7 @@ td {
   .history-list .price,
   .history-list a { grid-column: 2; justify-self: start; }
   .hbars li { grid-template-columns: 1fr; }
+  .inline-form { flex-direction: column; }
+  .inline-form .btn { width: 100%; }
+  .site-list li { grid-template-columns: 1fr; }
 }
