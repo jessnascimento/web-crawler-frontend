@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import AuthLayout from '../components/AuthLayout'
 import { useAuth } from '../context/AuthContext'
+import { homeFor } from '../utils/roles'
 
 export default function LoginPage() {
   const { login } = useAuth()
@@ -21,7 +22,7 @@ export default function LoginPage() {
       setError(result.message)
       return
     }
-    navigate(result.user.role === 'mercado' ? '/mercado' : '/consumidor')
+    navigate(homeFor(result.user.role))
   }
 
   return (
@@ -65,7 +66,7 @@ export default function LoginPage() {
         Não tem conta? <Link to="/cadastro">Criar uma</Link>
       </p>
       <p className="hint">
-        Demonstração: marina@email.com ou contato@bompreco.com — senha 123456
+        Demonstração, senha 123456: marina@email.com (CPF), contato@bompreco.com (CNPJ) ou admin@precifica.com
       </p>
     </AuthLayout>
   )
