@@ -91,6 +91,9 @@ export function AuthProvider({ children }) {
         return { ok: true, user: session }
       },
       register(payload) {
+        if (payload.role !== 'consumidor' && payload.role !== 'mercado') {
+          return { ok: false, message: 'O cadastro aceita apenas consumidor ou mercado.' }
+        }
         const email = payload.email.trim().toLowerCase()
         if (users.some((account) => account.email.toLowerCase() === email)) {
           return { ok: false, message: 'Já existe uma conta com esse e-mail.' }
