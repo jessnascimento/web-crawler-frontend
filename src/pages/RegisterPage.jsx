@@ -48,13 +48,13 @@ export default function RegisterPage() {
       setFormError(result.message)
       return
     }
-    navigate(result.user.role === 'mercado' ? '/mercado' : '/consumidor')
+    navigate(homeFor(result.user.role))
   }
 
   return (
     <AuthLayout
-      title="Escolha como usar o Precifica."
-      text="Consumidor compara preços do dia a dia. Mercado encontra fornecedores para reabastecer. Administrador define os sites do crawler e resolve erros e dúvidas da coleta."
+      title="Duas formas de usar o Precifica."
+      text="Se você é consumidor, compare preços e economize nas compras do dia a dia. Se você é um mercado, encontre os fornecedores com o melhor custo-benefício para reabastecer."
     >
       <h2>Criar conta</h2>
       <p className="lead">Escolha o tipo de conta que combina com você.</p>
@@ -82,15 +82,6 @@ export default function RegisterPage() {
             <strong>Mercado</strong>
             <small className="kicker">CNPJ</small>
             <small>Quero comparar fornecedores para reabastecer meu negócio.</small>
-          </button>
-          <button
-            type="button"
-            className={form.role === 'admin' ? 'type-card full active' : 'type-card full'}
-            onClick={() => update('role', 'admin')}
-          >
-            <strong>Administrador</strong>
-            <small className="kicker">Crawler</small>
-            <small>Quero escolher os sites da coleta e resolver erros e dúvidas.</small>
           </button>
         </div>
 
@@ -122,7 +113,7 @@ export default function RegisterPage() {
           <input
             type="email"
             value={form.email}
-            placeholder={form.role === 'mercado' ? 'negocio@email.com' : form.role === 'admin' ? 'admin@email.com' : 'voce@email.com'}
+            placeholder={form.role === 'mercado' ? 'negocio@email.com' : 'voce@email.com'}
             autoComplete="email"
             onChange={(event) => update('email', event.target.value)}
           />
